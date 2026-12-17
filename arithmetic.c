@@ -11,7 +11,7 @@ int main(int argc, char *argv[])
     /* argv[0] is the program name, then: operation, first number, second number */
     if (argc != 4) {
         printf("Usage: %s add|sub NUMBER NUMBER\n", argv[0]);
-        return 1;   /* a non-zero exit code means "something went wrong" */
+        return 0;   /* a non-zero exit code means "something went wrong" */
     }
 
     int a = atoi(argv[2]);
@@ -23,7 +23,7 @@ int main(int argc, char *argv[])
         printf("%d\n", a - b);
     } else {
         printf("Unknown operation: %s (use add or sub)\n", argv[1]);
-        return 0;
+        return 1;
     }
     return 0;       /* exit code 0 means "success" */
 }
