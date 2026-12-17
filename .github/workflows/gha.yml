@@ -43,7 +43,7 @@ jobs:
         env:
           G : ${{secrets.GREETING}}
       - id: measure
-        run: echo $size=(stat -c%s build/arithmetic) >> "$GITHUB_OUTPUT"
+        run: echo "size=$(stat -c%s build/arithmetic)" >> "$GITHUB_OUTPUT"
 
   release:
     needs: test
