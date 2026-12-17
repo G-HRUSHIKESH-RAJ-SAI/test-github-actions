@@ -42,7 +42,7 @@ jobs:
     needs: test
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/download@artifact@v8
+      - uses: actions/download_artifact@v8
         with:
           name: arithmetic
           path: .
