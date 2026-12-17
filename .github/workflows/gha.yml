@@ -26,5 +26,7 @@ jobs:
         with:
           name: arithmetic
           path: build
+      - run: chmod +x build/arithmetic
       - run: ls -al
+      - run: ls -al build/arithmetic
       - run: bash test.sh build/arithmetic
