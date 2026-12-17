@@ -48,6 +48,7 @@ jobs:
   release:
     needs: test
     runs-on: ubuntu-22.04
+    environment: production
     permissions:
       contents: write
     steps:
