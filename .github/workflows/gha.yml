@@ -14,11 +14,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - run: echo hello; uname -a
+      - name: Run sample commands
+        run: echo hello; uname -a
       - uses: actions/checkout@v7
       - run: ls
-      - run: mkdir -p build
-      - run: gcc arithmetic.c -o build/arithmetic
+      - name: Create folder and Compile Code
+        run: |
+          mkdir -p build
+          gcc arithmetic.c -o build/arithmetic
+      - name: Check if compilation failed
+        if: failure()
+        run: echo "Code compilation failed"
       - uses: actions/upload-artifact@v7
         with:
           name: arithmetic
@@ -35,16 +41,30 @@ jobs:
         with:
           name: arithmetic
           path: build
-      - run: chmod +x build/arithmetic
-      - run: ls -al
       - run: ls -al build/arithmetic
-      - run: bash test.sh build/arithmetic
+      
+      - id: test-cases
+        run: bash test.sh build/arithmetic
+      - name: Testing Failed
+        if: failure() && steps.test-cases.outcome == 'failure'
+        run: | 
+          # echo "Testing failed. Adding the execute permission and re-trying"
+          # chmod +x build/arithmetic
+          bash test.sh build/arithmetic
+        
       - run: echo "secrets are masked. For example GREETING=$G"
         env:
           G : ${{secrets.GREETING}}
       - id: measure
         run: echo "size=$(stat -c%s build/arithmetic)" >> "$GITHUB_OUTPUT"
 
+  notify-failure:
+    needs: test
+    runs-on: ubuntu-latest
+    if: failure()
+    steps:
+      - run: "The test job failed!"
+  
   release:
     needs: test
     runs-on: ubuntu-22.04
