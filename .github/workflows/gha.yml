@@ -21,8 +21,10 @@ jobs:
     needs: [build]
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           name: arithmetic
           path: build
+      - run: ls -al
       - run: bash test.sh build/arithmetic
