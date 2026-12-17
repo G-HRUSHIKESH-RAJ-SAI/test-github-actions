@@ -63,10 +63,11 @@ jobs:
     runs-on: ubuntu-latest
     if: failure()
     steps:
-      - run: "The test job failed!"
+      - run: echo "The test job failed!"
   
   release:
     needs: test
+    if: success()
     runs-on: ubuntu-22.04
     environment: production
     permissions:
