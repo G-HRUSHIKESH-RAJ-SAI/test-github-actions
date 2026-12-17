@@ -4,7 +4,7 @@ on:
     branches: [main]
 
 jobs:
-  single:
+  build:
     runs-on: ubuntu-latest
     steps:
       - run: echo hello; uname -a
@@ -12,4 +12,16 @@ jobs:
       - run: ls
       - run: mkdir -p build
       - run: gcc arithmetic.c -o build/arithmetic
+      - uses: actions/upload-artifact@v8
+        with:
+          name: arithmetic
+          path: build/arithmetic
+
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: arithmetic
+          path: build
       - run: bash test.sh build/arithmetic
