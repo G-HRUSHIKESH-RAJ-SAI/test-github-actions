@@ -23,7 +23,7 @@ int main(int argc, char *argv[])
         printf("%d\n", a - b);
     } else {
         printf("Unknown operation: %s (use add or sub)\n", argv[1]);
-        return 1;
+        return 0;
     }
     return 0;       /* exit code 0 means "success" */
 }
