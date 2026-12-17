@@ -7,5 +7,7 @@ jobs:
   single:
     runs-on: ubuntu-latest
     steps:
-      - run: echo hello; uname -a; ls
+      - run: echo hello; uname -a
+      - uses: actions/checkout@v7
+      - run: ls
     
