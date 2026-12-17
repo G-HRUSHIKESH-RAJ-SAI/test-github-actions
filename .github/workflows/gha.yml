@@ -48,8 +48,8 @@ jobs:
       - name: Testing Failed
         if: failure() && steps.test-cases.outcome == 'failure'
         run: | 
-          # echo "Testing failed. Adding the execute permission and re-trying"
-          # chmod +x build/arithmetic
+          echo "Testing failed. Adding the execute permission and re-trying"
+          chmod +x build/arithmetic
           bash test.sh build/arithmetic
         
       - run: echo "secrets are masked. For example GREETING=$G"
