@@ -12,7 +12,7 @@ jobs:
       - run: ls
       - run: mkdir -p build
       - run: gcc arithmetic.c -o build/arithmetic
-      - uses: actions/upload-artifact@v8
+      - uses: actions/upload-artifact@v7
         with:
           name: arithmetic
           path: build/arithmetic
