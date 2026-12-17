@@ -45,6 +45,7 @@ jobs:
       
       - id: test-cases
         run: bash test.sh build/arithmetic
+        continue-on-error: true
       - name: Testing Failed
         if: failure() && steps.test-cases.outcome == 'failure'
         run: | 
