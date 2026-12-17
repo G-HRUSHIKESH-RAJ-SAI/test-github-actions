@@ -27,6 +27,8 @@ jobs:
   test:
     needs: [build]
     runs-on: ubuntu-24.04
+    outputs:
+      size: ${{steps.measure.outputs.size}}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -40,6 +42,8 @@ jobs:
       - run: echo "$G"
         env:
           G : ${{secrets.GREETING}}
+      - id: measure
+        run: echo $size=(stat -c%s build/arithmetic) >> "$GITHUB_OUTPUT"
 
   release:
     needs: test
@@ -51,6 +55,6 @@ jobs:
         with:
           name: arithmetic
           path: .
-      - run: gh release create "v$VERSION" arithmetic --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --notes "Built and tested by workflow $GITHUB_RUN_ID"
+      - run: gh release create "v$VERSION" arithmetic --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --notes "Built and tested by workflow $GITHUB_RUN_ID" --notes "${{needs.test.outputs.size}} bytes"
         env:
           GH_TOKEN: ${{github.token}}
