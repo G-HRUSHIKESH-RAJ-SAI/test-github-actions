@@ -10,6 +10,6 @@ jobs:
       - run: echo hello; uname -a
       - uses: actions/checkout@v7
       - run: ls
-      - run: bash test.sh build/arithmetic
       - run: mkdir -p build
       - run: gcc arithmetic.c -o build/arithmetic
+      - run: bash test.sh build/arithmetic
