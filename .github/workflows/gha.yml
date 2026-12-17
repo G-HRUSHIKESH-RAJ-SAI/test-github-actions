@@ -37,18 +37,18 @@ jobs:
       - run: ls -al
       - run: ls -al build/arithmetic
       - run: bash test.sh build/arithmetic
+      - run: echo "$G"
+        env:
+          G : ${{secrets.GREETING}}
 
   release:
     needs: test
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/download_artifact@v8
+      - uses: actions/download-artifact@v8
         with:
           name: arithmetic
           path: .
       - run: gh release create "v$VERSION" arithmetic --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --notes "Built and tested by workflow $GITHUB_RUN_ID"
         env:
           GH_TOKEN: ${{github.token}}
-      - run: echo "$G"
-        env:
-          G : ${{secrets.GREETING}}
